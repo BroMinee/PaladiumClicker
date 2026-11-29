@@ -20,7 +20,7 @@ export enum BuildingModelChanges {
   UPGRADE_MANY = "BUILDING_UPGRADE_MANY",
   UPGRADE_POSTERIOR = "BUILDING_UPGRADE_POSTERIOR",
   UPGRADE_CATEGORY = "BUILDING_UPGRADE_CATEGORY",
-  UPGRADE_TERRAIN = "BUILDING_UPGRADE_TERRAIN",
+  // UPGRADE_TERRAIN = "BUILDING_UPGRADE_TERRAIN",
 }
 
 /**
@@ -43,7 +43,7 @@ export class Building extends Model<Building, BuildingModelChanges> implements H
   private _upgrade_many: boolean;
   private _upgrade_posterior: boolean;
   private _upgrade_category: number;
-  private _upgrade_terrain: number;
+  // private _upgrade_terrain: number;
   private previousDateStack: Date[];
   private prices: number[];
   base_production: number;
@@ -56,7 +56,7 @@ export class Building extends Model<Building, BuildingModelChanges> implements H
     [BuildingModelChanges.UPGRADE_CATEGORY]: () => this.upgrade_category,
     [BuildingModelChanges.UPGRADE_MANY]: () => this.upgrade_many,
     [BuildingModelChanges.UPGRADE_POSTERIOR]: () => this.upgrade_posterior,
-    [BuildingModelChanges.UPGRADE_TERRAIN]: () => this.upgrade_terrain,
+    // [BuildingModelChanges.UPGRADE_TERRAIN]: () => this.upgrade_terrain,
   };
 
   /**
@@ -72,7 +72,7 @@ export class Building extends Model<Building, BuildingModelChanges> implements H
     this._upgrade_many = false;
     this._upgrade_posterior = false;
     this._upgrade_category = 0;
-    this._upgrade_terrain = 0;
+    // this._upgrade_terrain = 0;
     this.previousDateStack = [];
     this.prices = [];
     for(let i = 0; i < 100; i++) {
@@ -151,12 +151,12 @@ export class Building extends Model<Building, BuildingModelChanges> implements H
     return this._upgrade_category;
   }
 
-  /**
-   * The terrain of the building
-   */
-  get upgrade_terrain() {
-    return this._upgrade_terrain;
-  }
+  // /**
+  //  * The terrain of the building
+  //  */
+  // get upgrade_terrain() {
+  //   return this._upgrade_terrain;
+  // }
 
   /**
    * Sets the number of buildings
@@ -231,13 +231,13 @@ export class Building extends Model<Building, BuildingModelChanges> implements H
     this._upgrade_category = upgrade_category;
   }
 
-  /**
-   * Sets the terrain of the building
-   * @param upgrade_terrain The new terrain
-   */
-  set upgrade_terrain(upgrade_terrain: number) {
-    this._upgrade_terrain = upgrade_terrain;
-  }
+  // /**
+  //  * Sets the terrain of the building
+  //  * @param upgrade_terrain The new terrain
+  //  */
+  // set upgrade_terrain(upgrade_terrain: number) {
+  //   this._upgrade_terrain = upgrade_terrain;
+  // }
 
   /**
    * Computes the price of the building at a given count
@@ -261,8 +261,8 @@ export class Building extends Model<Building, BuildingModelChanges> implements H
       const upgrade200Bonus = this.upgrade_200 ? 1 : 0;
       const upgradeManyBonus = this.upgrade_many ? 0.01 * this.count : 0;
       const categoryBonus = this.upgrade_category;
-      const terrainBonus = this.upgrade_terrain;
-      const pourcentageBonus = 1 + this.props.clicker.getValue().global_bonus + posteriorBonus + upgrade100Bonus + upgrade200Bonus + upgradeManyBonus + categoryBonus + terrainBonus;
+      // const terrainBonus = this.upgrade_terrain;
+      const pourcentageBonus = 1 + this.props.clicker.getValue().global_bonus + posteriorBonus + upgrade100Bonus + upgrade200Bonus + upgradeManyBonus + categoryBonus /* + terrainBonus */;
       e.production = baseProduction * pourcentageBonus * this.count;
     });
   }
@@ -313,9 +313,9 @@ export class Building extends Model<Building, BuildingModelChanges> implements H
     });
 
     // subscribe terrain
-    this.subscribe(BuildingModelChanges.UPGRADE_TERRAIN, `[Building] ${this.props.name} terrain changes`, () => {
-      this.updateProduction();
-    });
+    // this.subscribe(BuildingModelChanges.UPGRADE_TERRAIN, `[Building] ${this.props.name} terrain changes`, () => {
+    //   this.updateProduction();
+    // });
 
     // subscribe to global_bonus changes
     this.props.clicker.subscribe(ClickerModelChanges.BONUS_POURCENTAGE, `[Building] ${this.props.name} global bonus changes`, () => {

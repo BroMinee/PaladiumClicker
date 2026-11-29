@@ -8,10 +8,10 @@ import { textFormatting } from "@/lib/misc";
 export function generateMetadata() {
   return {
     title: "PalaTracker | Clicker Optimizer",
-    description: "Tu cherches a optimiser le PalaClicker ? C'est ici que ca se passe ! Ce site calcule le meilleur achat en fonction de tes metiers, tes ameliorations et tes batiments.",
+    description: "Tu cherches a optimiser le PalaClicker ? C'est ici que ca se passe ! Ce site calcule le meilleur achat en fonction de tes ameliorations et tes batiments.",
     openGraph: {
       title: "PalaTracker | Clicker Optimizer",
-      description: "Tu cherches a optimiser le PalaClicker ? C'est ici que ca se passe ! Ce site calcule le meilleur achat en fonction de tes metiers, tes ameliorations et tes batiments.",
+      description: "Tu cherches a optimiser le PalaClicker ? C'est ici que ca se passe ! Ce site calcule le meilleur achat en fonction de tes ameliorations et tes batiments.",
     },
   };
 }
@@ -27,7 +27,7 @@ export default function ClickerOptimizerPage() {
           {textFormatting("Optimiseur du °Clicker°")}
         </PageHeaderHeading>
         <PageHeaderDescription>
-          {"Optimisez vos achats dans le PalaClicker en fonction de vos métiers, améliorations et bâtiments."}
+          {"Optimisez vos achats dans le PalaClicker en fonction de vos améliorations et bâtiments."}
         </PageHeaderDescription>
       </PageHeader>
       <ClickerPage/>

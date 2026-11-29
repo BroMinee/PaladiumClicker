@@ -10,7 +10,7 @@ export type WorkerRequest = {
 };
 
 export type WorkerRawItem = {
-  path: "building" | "building_upgrade" | "many_upgrade" | "posterior_upgrade" | "category_upgrade" | "global_upgrade" | "terrain_upgrade";
+  path: "building" | "building_upgrade" | "many_upgrade" | "posterior_upgrade" | "category_upgrade" | "global_upgrade" /* | "terrain_upgrade" */;
   index: number;
   own: number | boolean;
   price: number;

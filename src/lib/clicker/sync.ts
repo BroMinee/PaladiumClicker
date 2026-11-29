@@ -80,13 +80,13 @@ export function syncPlayerInfoToClicker(clicker: Clicker, playerInfo: PlayerInfo
   }
 
   // Step 9: upgrade_terrain (only requires day condition, which is already met)
-  for (let i = 0; i < Math.min(playerInfo.terrain_upgrade.length, clicker.upgrade_terrain.length); i++) {
-    if (playerInfo.terrain_upgrade[i].own) {
-      clicker.upgrade_terrain[i].applyChanges(UpgradeModelChanges.OWN, "sync", (e) => {
-        e.own = true;
-      });
-    }
-  }
+  // for (let i = 0; i < Math.min(playerInfo.terrain_upgrade.length, clicker.upgrade_terrain.length); i++) {
+  //   if (playerInfo.terrain_upgrade[i].own) {
+  //     clicker.upgrade_terrain[i].applyChanges(UpgradeModelChanges.OWN, "sync", (e) => {
+  //       e.own = true;
+  //     });
+  //   }
+  // }
 
   // Step 10: upgrade_global — synced last since it requires total_spend >= coinCondition
   for (let i = 0; i < Math.min(playerInfo.global_upgrade.length, clicker.upgrade_global.length); i++) {

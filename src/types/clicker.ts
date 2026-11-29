@@ -60,21 +60,21 @@ export type PosteriorUpgrade = {
   condition: [{ day: number }, { index: number, own: number }],
 }
 
-export type TerrainUpgrade = {
-  name: string,
-  active_list_index: number[],
-  own: boolean,
-  price: number,
-  condition: [{ day: number }],
-}
+// export type TerrainUpgrade = {
+//   name: string,
+//   active_list_index: number[],
+//   own: boolean,
+//   price: number,
+//   condition: [{ day: number }],
+// }
 
 export type ConditionWithCoins = CPS["condition"] | GlobalUpgrade["condition"];
 
 export type ConditionWithIndex = ManyUpgrade["condition"] |
   PosteriorUpgrade["condition"] |
   CategoryUpgrade["condition"] |
-  BuildingUpgrade["condition"] |
-  TerrainUpgrade["condition"];
+  BuildingUpgrade["condition"]; // |
+// TerrainUpgrade["condition"];
 
 export type ConditionWithOwn = BuildingUpgrade["condition"] |
   ManyUpgrade["condition"] |
@@ -83,7 +83,7 @@ export type ConditionWithOwn = BuildingUpgrade["condition"] |
 
 export type ConditionWithDay = ManyUpgrade["condition"] |
   PosteriorUpgrade["condition"] |
-  TerrainUpgrade["condition"] |
+  // TerrainUpgrade["condition"] |
   GlobalUpgrade["condition"] |
   CPS["condition"] |
   CategoryUpgrade["condition"];
@@ -95,8 +95,8 @@ export type UpgradeKey = keyof Pick<PlayerInfo,
   "building_upgrade" |
   "category_upgrade" |
   "many_upgrade" |
-  "posterior_upgrade" |
-  "terrain_upgrade">;
+  "posterior_upgrade" /* |
+  "terrain_upgrade" */>;
 
 export type bestUpgradeInfo =
   {
@@ -133,7 +133,7 @@ export type buildingPathType =
   | "category_upgrade"
   | "global_upgrade"
   | "many_upgrade"
-  | "terrain_upgrade"
+  // | "terrain_upgrade"
   | "posterior_upgrade";
 
 export type PaladiumClickerData = {

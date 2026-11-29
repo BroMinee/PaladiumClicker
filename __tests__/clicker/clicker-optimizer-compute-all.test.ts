@@ -21,7 +21,8 @@ describe("add() utility function", () => {
 
     const clicker = setupClicker(true);
     const listUpgrade = clicker.computeXBuildingAhead(DEPTH);
-    expect(listUpgrade[listUpgrade.length - 1].time).toBeLessThanOrEqual(2098837890579);
+    // expect(listUpgrade[listUpgrade.length - 1].time).toBeLessThanOrEqual(2098837890579); // with terrain upgrades
+    expect(listUpgrade[listUpgrade.length - 1].time).toBeLessThanOrEqual(2100420064300);
   });
 
   test("expected old and new to be equal with day consider level 100", () => {
@@ -42,6 +43,8 @@ describe("add() utility function", () => {
     });
     const listUpgrade = clicker.computeXBuildingAhead(DEPTH);
 
-    expect(listUpgrade[listUpgrade.length -1].time).toBeLessThanOrEqual(1989912413751);
+    // expect(listUpgrade[listUpgrade.length -1].time).toBeLessThanOrEqual(1989912413751); // with terrain upgrades
+    // terrain upgrades have been removed: metier levels no longer impact the result
+    expect(listUpgrade[listUpgrade.length -1].time).toBeLessThanOrEqual(2100420064300);
   });
 });

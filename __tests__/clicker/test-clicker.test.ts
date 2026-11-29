@@ -23,7 +23,7 @@ describe("add() utility function", () => {
     expect(clicker.upgrade_posterior.length).toBe(11);
     expect(clicker.upgrade_category.length).toBe(8);
     expect(clicker.upgrade_global.length).toBe(10);
-    expect(clicker.upgrade_terrain.length).toBe(4);
+    // expect(clicker.upgrade_terrain.length).toBe(4);
 
     expect(clicker.metier.farmer).toBe(1);
     expect(clicker.metier.hunter).toBe(1);
@@ -668,83 +668,83 @@ describe("add() utility function", () => {
 
   });
 
-  describe("Upgrade Terrain Tests", () => {
-    test("basic test production when terrain impact the building", () => {
-      expect(clicker.upgrade_terrain[0].canBuy).toBe(false);
-      clicker.buildings[0].applyChanges(BuildingModelChanges.COUNT, "set 76 buildings", (e) => {
-        e.count = 76;
-      });
-      expect(clicker.RPS()).toBe(8.100000113248825);
-      expect(clicker.TotalSpend()).toBe(17476086);
-      clicker.setMetierLevel("miner", 20);
-      expect(clicker.RPS()).toBe(8.100000113248825);
-      expect(clicker.TotalSpend()).toBe(17476086);
-      clicker.upgrade_terrain[0].applyChanges(UpgradeModelChanges.OWN, "buy upgrade", (e) => {
-        e.own = true;
-      });
-      expect(clicker.RPS()).toBe(9.62000013589859);
-      expect(clicker.TotalSpend()).toBe(19366086);
+  // describe("Upgrade Terrain Tests", () => {
+  //   test("basic test production when terrain impact the building", () => {
+  //     expect(clicker.upgrade_terrain[0].canBuy).toBe(false);
+  //     clicker.buildings[0].applyChanges(BuildingModelChanges.COUNT, "set 76 buildings", (e) => {
+  //       e.count = 76;
+  //     });
+  //     expect(clicker.RPS()).toBe(8.100000113248825);
+  //     expect(clicker.TotalSpend()).toBe(17476086);
+  //     clicker.setMetierLevel("miner", 20);
+  //     expect(clicker.RPS()).toBe(8.100000113248825);
+  //     expect(clicker.TotalSpend()).toBe(17476086);
+  //     clicker.upgrade_terrain[0].applyChanges(UpgradeModelChanges.OWN, "buy upgrade", (e) => {
+  //       e.own = true;
+  //     });
+  //     expect(clicker.RPS()).toBe(9.62000013589859);
+  //     expect(clicker.TotalSpend()).toBe(19366086);
+  //
+  //     clicker.buildings[1].applyChanges(BuildingModelChanges.COUNT, "set 76 buildings", (e) => {
+  //       e.count = 76;
+  //     });
+  //     expect(clicker.RPS()).toBe(26.035999945640558);
+  //     expect(clicker.TotalSpend()).toBe(68299128);
+  //
+  //     clicker.setMetierLevel("miner", 10);
+  //     expect(clicker.RPS()).toBe(23.907999950170513);
+  //     expect(clicker.TotalSpend()).toBe(68299128);
+  //     clicker.upgrade_terrain[0].applyChanges(UpgradeModelChanges.OWN, "buy upgrade", (e) => {
+  //       e.own = false;
+  //     });
+  //     expect(clicker.RPS()).toBe(21.779999954700465);
+  //     expect(clicker.TotalSpend()).toBe(66409128);
+  //   });
+  //
+  //   test("basic test production when terrain impact the building", () => {
+  //     expect(clicker.upgrade_terrain[0].canBuy).toBe(false);
+  //     clicker.buildings[0].applyChanges(BuildingModelChanges.COUNT, "set 76 buildings", (e) => {
+  //       e.count = 76;
+  //     });
+  //     expect(clicker.RPS()).toBe(8.100000113248825);
+  //     expect(clicker.TotalSpend()).toBe(17476086);
+  //
+  //     clicker.upgrade_terrain[1].applyChanges(UpgradeModelChanges.OWN, "buy upgrade", (e) => {
+  //       e.own = true;
+  //     });
+  //     expect(clicker.RPS()).toBe(8.100000113248825);
+  //     expect(clicker.TotalSpend()).toBe(26476086);
+  //
+  //     clicker.setMetierLevel("farmer", 20);
+  //
+  //     clicker.buildings[1].applyChanges(BuildingModelChanges.COUNT, "buy upgrade", (e) => {
+  //       e.count = 1;
+  //     });
+  //     clicker.buildings[2].applyChanges(BuildingModelChanges.COUNT, "buy upgrade", (e) => {
+  //       e.count = 1;
+  //     });
+  //     expect(clicker.RPS()).toBe(8.604000098824502);
+  //     expect(clicker.TotalSpend()).toBe(26485586);
+  //
+  //     clicker.buildings[3].applyChanges(BuildingModelChanges.COUNT, "buy upgrade", (e) => {
+  //       // is impact by terrain[1]
+  //       e.count = 10;
+  //     });
+  //     expect(clicker.RPS()).toBeCloseTo(15.602399646925933, 5);
+  //     expect(clicker.TotalSpend()).toBe(26684804);
+  //   });
+  //
+  //   test("shall throw when upgrade condition is not met but still bought", () => {
+  //     // TODO check the day condition
+  //   });
+  //
+  //   test("shall throw when buying but condition is not met", () => {
+  //     // TODO check the day condition
+  //   });
+  //
+  // });
 
-      clicker.buildings[1].applyChanges(BuildingModelChanges.COUNT, "set 76 buildings", (e) => {
-        e.count = 76;
-      });
-      expect(clicker.RPS()).toBe(26.035999945640558);
-      expect(clicker.TotalSpend()).toBe(68299128);
-
-      clicker.setMetierLevel("miner", 10);
-      expect(clicker.RPS()).toBe(23.907999950170513);
-      expect(clicker.TotalSpend()).toBe(68299128);
-      clicker.upgrade_terrain[0].applyChanges(UpgradeModelChanges.OWN, "buy upgrade", (e) => {
-        e.own = false;
-      });
-      expect(clicker.RPS()).toBe(21.779999954700465);
-      expect(clicker.TotalSpend()).toBe(66409128);
-    });
-
-    test("basic test production when terrain impact the building", () => {
-      expect(clicker.upgrade_terrain[0].canBuy).toBe(false);
-      clicker.buildings[0].applyChanges(BuildingModelChanges.COUNT, "set 76 buildings", (e) => {
-        e.count = 76;
-      });
-      expect(clicker.RPS()).toBe(8.100000113248825);
-      expect(clicker.TotalSpend()).toBe(17476086);
-
-      clicker.upgrade_terrain[1].applyChanges(UpgradeModelChanges.OWN, "buy upgrade", (e) => {
-        e.own = true;
-      });
-      expect(clicker.RPS()).toBe(8.100000113248825);
-      expect(clicker.TotalSpend()).toBe(26476086);
-
-      clicker.setMetierLevel("farmer", 20);
-
-      clicker.buildings[1].applyChanges(BuildingModelChanges.COUNT, "buy upgrade", (e) => {
-        e.count = 1;
-      });
-      clicker.buildings[2].applyChanges(BuildingModelChanges.COUNT, "buy upgrade", (e) => {
-        e.count = 1;
-      });
-      expect(clicker.RPS()).toBe(8.604000098824502);
-      expect(clicker.TotalSpend()).toBe(26485586);
-
-      clicker.buildings[3].applyChanges(BuildingModelChanges.COUNT, "buy upgrade", (e) => {
-        // is impact by terrain[1]
-        e.count = 10;
-      });
-      expect(clicker.RPS()).toBeCloseTo(15.602399646925933, 5);
-      expect(clicker.TotalSpend()).toBe(26684804);
-    });
-
-    test("shall throw when upgrade condition is not met but still bought", () => {
-      // TODO check the day condition
-    });
-
-    test("shall throw when buying but condition is not met", () => {
-      // TODO check the day condition
-    });
-
-  });
-
-  test("test production with 100%, 200%, many posterior, category, global and terrain", () => {
+  test("test production with 100%, 200%, many posterior, category, global", () => {
     expect(clicker.upgrade_100[0].canBuy).toBe(false);
     expect(clicker.upgrade_100[0].canBuy).toBe(false);
     clicker.buildings[0].applyChanges(BuildingModelChanges.COUNT, "set 3 buildings", (e) => {
@@ -828,22 +828,21 @@ describe("add() utility function", () => {
     expect(clicker.RPS()).toBe(26.450719715585706);
     expect(clicker.TotalSpend()).toBe(440264026);
 
-    expect(clicker.upgrade_terrain[0].canBuy).toBe(true);
-    clicker.upgrade_terrain[0].applyChanges(UpgradeModelChanges.OWN, "buy upgrade", (e) => {
-      e.own = true;
-    });
-    expect(clicker.RPS()).toBe(26.639159713501332);
-    expect(clicker.TotalSpend()).toBe(442154026);
+    // expect(clicker.upgrade_terrain[0].canBuy).toBe(true);
+    // clicker.upgrade_terrain[0].applyChanges(UpgradeModelChanges.OWN, "buy upgrade", (e) => {
+    //   e.own = true;
+    // });
+    // expect(clicker.RPS()).toBe(26.639159713501332);
+    // expect(clicker.TotalSpend()).toBe(442154026);
 
-    // farmer does not impact the RPS in this scenario
+    // terrain upgrades have been removed from the game: metier levels no longer impact the RPS
     clicker.setMetierLevel("farmer", 20);
-
-    expect(clicker.RPS()).toBe(26.639159713501332);
-    expect(clicker.TotalSpend()).toBe(442154026);
+    expect(clicker.RPS()).toBe(26.450719715585706);
+    expect(clicker.TotalSpend()).toBe(440264026);
 
     clicker.setMetierLevel("miner", 20);
-    expect(clicker.RPS()).toBe(30.21951967389822);
-    expect(clicker.TotalSpend()).toBe(442154026);
+    expect(clicker.RPS()).toBe(26.450719715585706);
+    expect(clicker.TotalSpend()).toBe(440264026);
 
   });
 });

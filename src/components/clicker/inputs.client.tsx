@@ -161,7 +161,7 @@ export function UpgradeSectionClient() {
     { key: "many_upgrade", label: "Many", content: GenerateContent },
     { key: "category_upgrade", label: "Catégorie", content: GenerateContent },
     { key: "global_upgrade", label: "Globale", content: GenerateContent },
-    { key: "terrain_upgrade", label: "Terrain", content: GenerateContent },
+    // { key: "terrain_upgrade", label: "Terrain", content: GenerateContent },
   ];
 
   function GenerateContent(key: UpgradeKey | "CPS" | "all_upgrade"): JSX.Element {
@@ -178,7 +178,7 @@ export function UpgradeSectionClient() {
         "many_upgrade",
         "category_upgrade",
         "global_upgrade",
-        "terrain_upgrade",
+        // "terrain_upgrade",
       ];
 
       return (

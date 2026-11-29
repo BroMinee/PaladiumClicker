@@ -6,7 +6,7 @@ import { UpgradeManyProps } from "./upgrade-many";
 import { UpgradePosteriorProps } from "./upgrade-posterior";
 import { UpgradeCategoryProps } from "./upgrade-category";
 import { UpgradeGlobalProps } from "./upgrade-global";
-import { UpgradeTerrainProps } from "./upgrade-terrain";
+// import { UpgradeTerrainProps } from "./upgrade-terrain";
 import { constants } from "@/lib/constants";
 
 /**
@@ -147,12 +147,12 @@ export function setupClicker(test = false): Clicker {
     { name: "Namuu Divin", index: -1, active_index: [], price: 166000000000000, coinCondition: 1660000000000000, dayCondition: 147 },
   ];
 
-  const upgradeTerrainProps: Omit<UpgradeTerrainProps, "clicker">[] = [
-    { name: "Connaissance de terrain - Mineur", index: -1, active_index: [0, 1, 2, 15, 16, 18, 32], price: 1890000, metier: "miner", dayCondition: 10 },
-    { name: "Connaissance de terrain - Farmer", index: -1, active_index: [3, 9, 12, 23, 34], price: 9000000, metier: "farmer", dayCondition: 10 },
-    { name: "Connaissance de terrain - Hunter", index: -1, active_index: [10, 11, 13, 14, 21, 31], price: 10800000, metier: "hunter", dayCondition: 10 },
-    { name: "Connaissance de terrain - Alchimiste", index: -1, active_index: [4, 5, 6, 22, 27, 33], price: 10800000, metier: "alchemist", dayCondition: 10 }
-  ];
+  // const upgradeTerrainProps: Omit<UpgradeTerrainProps, "clicker">[] = [
+  //   { name: "Connaissance de terrain - Mineur", index: -1, active_index: [0, 1, 2, 15, 16, 18, 32], price: 1890000, metier: "miner", dayCondition: 10 },
+  //   { name: "Connaissance de terrain - Farmer", index: -1, active_index: [3, 9, 12, 23, 34], price: 9000000, metier: "farmer", dayCondition: 10 },
+  //   { name: "Connaissance de terrain - Hunter", index: -1, active_index: [10, 11, 13, 14, 21, 31], price: 10800000, metier: "hunter", dayCondition: 10 },
+  //   { name: "Connaissance de terrain - Alchimiste", index: -1, active_index: [4, 5, 6, 22, 27, 33], price: 10800000, metier: "alchemist", dayCondition: 10 }
+  // ];
 
   const clicker = new Clicker({
     buildings: buildingProps,
@@ -162,7 +162,7 @@ export function setupClicker(test = false): Clicker {
     upgrade_posterior: upgradePosteriorProps,
     upgrade_category: upgradeCategoryProps,
     upgrade_global: upgradeGlobalProps,
-    upgrade_terrain: upgradeTerrainProps,
+    // upgrade_terrain: upgradeTerrainProps,
     starting_date: test === false ? constants.startSeason : new Date(),
   });
 

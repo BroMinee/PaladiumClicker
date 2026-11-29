@@ -11,7 +11,7 @@ import { UpgradeCategory, UpgradeCategoryProps } from "./upgrade-category";
 import { UpgradeGlobal, UpgradeGlobalProps } from "./upgrade-global";
 import { UpgradeMany, UpgradeManyProps } from "./upgrade-many";
 import { UpgradePosterior, UpgradePosteriorProps } from "./upgrade-posterior";
-import { UpgradeTerrain, UpgradeTerrainProps } from "./upgrade-terrain";
+// import { UpgradeTerrain, UpgradeTerrainProps } from "./upgrade-terrain";
 
 export interface ClickerProps {
   buildings: Array<Omit<BuildingProps, "clicker">>;
@@ -21,7 +21,7 @@ export interface ClickerProps {
   upgrade_posterior: Array<Omit<UpgradePosteriorProps, "clicker">>;
   upgrade_category: Array<Omit<UpgradeCategoryProps, "clicker">>;
   upgrade_global: Array<Omit<UpgradeGlobalProps, "clicker">>;
-  upgrade_terrain: Array<Omit<UpgradeTerrainProps, "clicker">>;
+  // upgrade_terrain: Array<Omit<UpgradeTerrainProps, "clicker">>;
   starting_date: Date;
 }
 
@@ -46,7 +46,7 @@ export type ClickerStepResult = {
   name: string;
   rps: number;
   time: number;
-  path: "building" | "building_upgrade" | "many_upgrade" | "posterior_upgrade" | "category_upgrade" | "global_upgrade" | "terrain_upgrade";
+  path: "building" | "building_upgrade" | "many_upgrade" | "posterior_upgrade" | "category_upgrade" | "global_upgrade" /* | "terrain_upgrade" */;
   index: number;
   own: number | boolean;
   price: number;
@@ -63,7 +63,7 @@ export class Clicker extends Model<Clicker, ClickerModelChanges> implements Hash
   private _upgrade_posterior: UpgradePosterior[];
   private _upgrade_category: UpgradeCategory[];
   private _upgrade_global: UpgradeGlobal[];
-  private _upgrade_terrain: UpgradeTerrain[];
+  // private _upgrade_terrain: UpgradeTerrain[];
   private _metier: Record<MetierKey, number>;
   private _timeModel: Time;
   private _rps: number;
@@ -94,7 +94,7 @@ export class Clicker extends Model<Clicker, ClickerModelChanges> implements Hash
     this._upgrade_posterior = this.props.upgrade_posterior.map(upgradeProps => new UpgradePosterior({ ...upgradeProps, clicker: this }));
     this._upgrade_category = this.props.upgrade_category.map(upgradeProps => new UpgradeCategory({ ...upgradeProps, clicker: this }));
     this._upgrade_global = this.props.upgrade_global.map(upgradeProps => new UpgradeGlobal({ ...upgradeProps, clicker: this }));
-    this._upgrade_terrain = this.props.upgrade_terrain.map(upgradeProps => new UpgradeTerrain({ ...upgradeProps, clicker: this }));
+    // this._upgrade_terrain = this.props.upgrade_terrain.map(upgradeProps => new UpgradeTerrain({ ...upgradeProps, clicker: this }));
     this._rps = 0.5;
     this._global_bonus = 0;
     this._total_spend = 0;
@@ -194,12 +194,12 @@ export class Clicker extends Model<Clicker, ClickerModelChanges> implements Hash
     return this._upgrade_global;
   }
 
-  /**
-   * The terrain upgrades in the game
-   */
-  get upgrade_terrain() {
-    return this._upgrade_terrain;
-  }
+  // /**
+  //  * The terrain upgrades in the game
+  //  */
+  // get upgrade_terrain() {
+  //   return this._upgrade_terrain;
+  // }
 
   /**
    * The total amount of resources spent
@@ -329,7 +329,7 @@ export class Clicker extends Model<Clicker, ClickerModelChanges> implements Hash
         return building.count !== 0;
       });
 
-      const upgrade_list = ["upgrade_100", "upgrade_200", "upgrade_many", "upgrade_posterior", "upgrade_category", "upgrade_global", "upgrade_terrain"] as const;
+      const upgrade_list = ["upgrade_100", "upgrade_200", "upgrade_many", "upgrade_posterior", "upgrade_category", "upgrade_global" /* , "upgrade_terrain" */] as const;
 
       upgrade_list.forEach(upgrade_type => {
         this[upgrade_type].forEach((upgrade) => {
@@ -366,7 +366,7 @@ export class Clicker extends Model<Clicker, ClickerModelChanges> implements Hash
         });
       }
 
-      let path: "building" | "building_upgrade" | "many_upgrade" | "posterior_upgrade" | "category_upgrade" | "global_upgrade" | "terrain_upgrade";
+      let path: ClickerStepResult["path"];
       let index: number;
       let own: number | boolean;
       let price: number;
@@ -401,17 +401,18 @@ export class Clicker extends Model<Clicker, ClickerModelChanges> implements Hash
         index = this.upgrade_category.indexOf(bestPurchase);
         own = true;
         price = (bestPurchase as UpgradeCategory).props.price;
-      } else if (bestPurchase instanceof UpgradeGlobal) {
+      } else {
         path = "global_upgrade";
-        index = this.upgrade_global.indexOf(bestPurchase);
+        index = this.upgrade_global.indexOf(bestPurchase as UpgradeGlobal);
         own = true;
         price = (bestPurchase as UpgradeGlobal).props.price;
-      } else {
-        path = "terrain_upgrade";
-        index = this.upgrade_terrain.indexOf(bestPurchase as UpgradeTerrain);
-        own = true;
-        price = (bestPurchase as UpgradeTerrain).props.price;
       }
+      // } else {
+      //   path = "terrain_upgrade";
+      //   index = this.upgrade_terrain.indexOf(bestPurchase as UpgradeTerrain);
+      //   own = true;
+      //   price = (bestPurchase as UpgradeTerrain).props.price;
+      // }
 
       result.push({
         name: bestPurchase.props.name,

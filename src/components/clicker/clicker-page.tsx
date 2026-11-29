@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { BatchPurchase, BestBuyCard, StatButton, StatRPS, StatSleepingCoin, StatTotalProd } from "@/components/clicker/statistics.client";
 import { BuildingInputCard, UpgradeSectionClient } from "@/components/clicker/inputs.client";
 import { Card } from "@/components/ui/card";
-import { JobsCard } from "@/components/profile/player-jobs";
+// import { JobsCard } from "@/components/profile/player-jobs";
 import { EnsurePlayerInfo } from "@/components/clicker/ensure-player-info.client";
 
 /**
@@ -15,7 +15,7 @@ export function ClickerPage() {
       <EnsurePlayerInfo/>
 
       <div className="lg:col-span-2 space-y-10">
-        <JobsCard/>
+        {/* <JobsCard/> */}
         <BuildingInputCard/>
         <BatchPurchase/>
         <UpgradeSectionClient/>

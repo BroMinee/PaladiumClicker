@@ -1,5 +1,5 @@
 import global_upgrade_json from "@/assets/global_upgrade.json";
-import terrain_upgrade_json from "@/assets/terrain_upgrade.json";
+// import terrain_upgrade_json from "@/assets/terrain_upgrade.json";
 import building_upgrade_json from "@/assets/building_upgrade.json";
 import many_upgrade_json from "@/assets/many_upgrade.json";
 import posterior_upgrade_json from "@/assets/posterior_upgrade.json";
@@ -7,7 +7,7 @@ import category_upgrade_json from "@/assets/category_upgrade.json";
 import metier_json from "@/assets/metier.json";
 import building_json from "@/assets/building.json";
 import CPS_json from "@/assets/CPS.json";
-import { AnyCondition, Building, BuildingUpgrade, CategoryUpgrade, GlobalUpgrade, ManyUpgrade, Metiers, PlayerInfo, PosteriorUpgrade, TerrainUpgrade, CPS, buildingPathType, bestUpgradeInfo, bestBuildingInfo, bestPurchaseInfoDetailed, bestPurchaseInfo } from "@/types";
+import { AnyCondition, Building, BuildingUpgrade, CategoryUpgrade, GlobalUpgrade, ManyUpgrade, Metiers, PlayerInfo, PosteriorUpgrade, /* TerrainUpgrade, */ CPS, buildingPathType, bestUpgradeInfo, bestBuildingInfo, bestPurchaseInfoDetailed, bestPurchaseInfo } from "@/types";
 import { constants } from "@/lib/constants";
 import { safeJoinPaths } from "./navbar";
 
@@ -35,7 +35,7 @@ export function getTotalSpend(playerInfo: PlayerInfo) {
     "category_upgrade",
     "global_upgrade",
     "many_upgrade",
-    "terrain_upgrade",
+    // "terrain_upgrade",
     "posterior_upgrade",
     "CPS"
   ] as const;
@@ -156,8 +156,8 @@ export function getPathImg(bestListName: string, bestUpgradeIndex: number) {
     return safeJoinPaths(constants.imgPathClicker,"/GlobalIcon/", `${bestUpgradeIndex}.png`);
   case "many_upgrade":
     return safeJoinPaths(constants.imgPathClicker,"/ManyIcon/0.png");
-  case "terrain_upgrade":
-    return safeJoinPaths(constants.imgPathClicker,"/TerrainIcon/", `${bestUpgradeIndex}.png`);
+  // case "terrain_upgrade":
+  //   return safeJoinPaths(constants.imgPathClicker,"/TerrainIcon/", `${bestUpgradeIndex}.png`);
   case "posterior_upgrade":
     return safeJoinPaths(constants.imgPathClicker,"/PosteriorIcon/0.png");
   case "CPS":
@@ -206,29 +206,29 @@ function scaleBaseProduction(playerInfo: PlayerInfo, buildingIndex: number) {
 }
 
 function getPourcentageBonus(playerInfo: PlayerInfo, buildingIndex: number) {
-  function getBonusFromTerrain() {
-    const terrainUpgrades = playerInfo.terrain_upgrade
-      .filter((terrain) => terrain.own && terrain.active_list_index.includes(buildingIndex));
-    const targetedBuilding = playerInfo.building[buildingIndex];
-    let terrainPourcentage = 0;
-    if (terrainUpgrades.length > 1) {
-      alert(`Error in getBonusFromTerrain function : more than one bonus from terrain for ${targetedBuilding.name}`);
-    } else if (terrainUpgrades.length === 1) {
-      const terrainUpgrade = terrainUpgrades[0];
-      if (terrainUpgrade.name.includes("Mineur")) {
-        terrainPourcentage += 0.01 * playerInfo.metier.miner.level;
-      } else if (terrainUpgrade.name.includes("Farmer")) {
-        terrainPourcentage += 0.01 * playerInfo.metier.farmer.level;
-      } else if (terrainUpgrade.name.includes("Hunter")) {
-        terrainPourcentage += 0.01 * playerInfo.metier.hunter.level;
-      } else if (terrainUpgrade.name.includes("Alchimiste")) {
-        terrainPourcentage += 0.01 * playerInfo.metier.alchemist.level;
-      } else {
-        alert(`Error in getBonusFromTerrain function : unknown bonus from terrain for ${playerInfo["building"][buildingIndex]["name"]}`);
-      }
-    }
-    return terrainPourcentage;
-  }
+  // function getBonusFromTerrain() {
+  //   const terrainUpgrades = playerInfo.terrain_upgrade
+  //     .filter((terrain) => terrain.own && terrain.active_list_index.includes(buildingIndex));
+  //   const targetedBuilding = playerInfo.building[buildingIndex];
+  //   let terrainPourcentage = 0;
+  //   if (terrainUpgrades.length > 1) {
+  //     alert(`Error in getBonusFromTerrain function : more than one bonus from terrain for ${targetedBuilding.name}`);
+  //   } else if (terrainUpgrades.length === 1) {
+  //     const terrainUpgrade = terrainUpgrades[0];
+  //     if (terrainUpgrade.name.includes("Mineur")) {
+  //       terrainPourcentage += 0.01 * playerInfo.metier.miner.level;
+  //     } else if (terrainUpgrade.name.includes("Farmer")) {
+  //       terrainPourcentage += 0.01 * playerInfo.metier.farmer.level;
+  //     } else if (terrainUpgrade.name.includes("Hunter")) {
+  //       terrainPourcentage += 0.01 * playerInfo.metier.hunter.level;
+  //     } else if (terrainUpgrade.name.includes("Alchimiste")) {
+  //       terrainPourcentage += 0.01 * playerInfo.metier.alchemist.level;
+  //     } else {
+  //       alert(`Error in getBonusFromTerrain function : unknown bonus from terrain for ${playerInfo["building"][buildingIndex]["name"]}`);
+  //     }
+  //   }
+  //   return terrainPourcentage;
+  // }
 
   function getBonusFromGlobal() {
     return playerInfo.global_upgrade
@@ -279,7 +279,7 @@ function getPourcentageBonus(playerInfo: PlayerInfo, buildingIndex: number) {
 
   const bonusFunctions = [
     getBonusFromGlobal,
-    getBonusFromTerrain,
+    // getBonusFromTerrain,
     getBonusFromBuild,
     getBonusFromMany,
     getBonusFromPosterior,
@@ -329,7 +329,7 @@ export const getInitialPlayerInfo = (): PlayerInfo => {
   const globalUpgrade = structuredClone(global_upgrade_json) as GlobalUpgrade[];
   const manyUpgrade = structuredClone(many_upgrade_json) as ManyUpgrade[];
   const posteriorUpgrade = structuredClone(posterior_upgrade_json) as PosteriorUpgrade[];
-  const terrainUpgrade = structuredClone(terrain_upgrade_json) as TerrainUpgrade[];
+  // const terrainUpgrade = structuredClone(terrain_upgrade_json) as TerrainUpgrade[];
   return {
     metier: metiers,
     achievements: [],
@@ -343,7 +343,7 @@ export const getInitialPlayerInfo = (): PlayerInfo => {
     global_upgrade: globalUpgrade,
     many_upgrade: manyUpgrade,
     posterior_upgrade: posteriorUpgrade,
-    terrain_upgrade: terrainUpgrade,
+    // terrain_upgrade: terrainUpgrade,
     production: 0.5,
     faction: {
       access: "INVITATION", createdAt: 1707909089647, description: "Zone libre", emblem: {
@@ -422,7 +422,6 @@ export function findBestUpgrade(playerInfo: PlayerInfo, date: Date): bestUpgrade
   // category_upgrade
   // global_upgrade
   // many_upgrade
-  // terrain_upgrade
 
   const bestUpgradeRes: bestUpgradeInfo = {
     bestCoef: 0,
@@ -434,7 +433,7 @@ export function findBestUpgrade(playerInfo: PlayerInfo, date: Date): bestUpgrade
   const categoryUpgradeUnlockable = playerInfo["category_upgrade"].filter((building) => !building["own"] && checkCondition(playerInfo, building["condition"], date).unlockable);
   const globalUpgradeUnlockable = playerInfo["global_upgrade"].filter((building) => !building["own"] && checkCondition(playerInfo, building["condition"], date).unlockable);
   const manyUpgradeUnlockable = playerInfo["many_upgrade"].filter((building) => !building["own"] && checkCondition(playerInfo, building["condition"], date).unlockable);
-  const terrainUpgradeUnlockable = playerInfo["terrain_upgrade"].filter((building) => !building["own"] && checkCondition(playerInfo, building["condition"], date).unlockable);
+  // const terrainUpgradeUnlockable = playerInfo["terrain_upgrade"].filter((building) => !building["own"] && checkCondition(playerInfo, building["condition"], date).unlockable);
   const posteriorUpgradeUnlockable = playerInfo["posterior_upgrade"].filter((building) => !building["own"] && checkCondition(playerInfo, building["condition"], date).unlockable);
 
   const currentRPS = computeRPS(playerInfo);
@@ -444,7 +443,7 @@ export function findBestUpgrade(playerInfo: PlayerInfo, date: Date): bestUpgrade
     | typeof categoryUpgradeUnlockable
     | typeof globalUpgradeUnlockable
     | typeof manyUpgradeUnlockable
-    | typeof terrainUpgradeUnlockable
+    // | typeof terrainUpgradeUnlockable
     | typeof posteriorUpgradeUnlockable;
 
   function getBestIndex(list: typeListTmp, nameList: buildingPathType) {
@@ -473,7 +472,7 @@ export function findBestUpgrade(playerInfo: PlayerInfo, date: Date): bestUpgrade
   getBestIndex(categoryUpgradeUnlockable, "category_upgrade");
   getBestIndex(globalUpgradeUnlockable, "global_upgrade");
   getBestIndex(manyUpgradeUnlockable, "many_upgrade");
-  getBestIndex(terrainUpgradeUnlockable, "terrain_upgrade");
+  // getBestIndex(terrainUpgradeUnlockable, "terrain_upgrade");
   getBestIndex(posteriorUpgradeUnlockable, "posterior_upgrade");
 
   return bestUpgradeRes;

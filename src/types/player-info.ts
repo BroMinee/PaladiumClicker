@@ -1,5 +1,5 @@
 import { Achievement } from "./achievements";
-import { Building, BuildingUpgrade, CategoryUpgrade, CPS, GlobalUpgrade, ManyUpgrade, PosteriorUpgrade, TerrainUpgrade } from "./clicker";
+import { Building, BuildingUpgrade, CategoryUpgrade, CPS, GlobalUpgrade, ManyUpgrade, PosteriorUpgrade /* , TerrainUpgrade */ } from "./clicker";
 import { PaladiumFactionInfo } from "./faction";
 import { AhType } from "./market";
 import { Metiers, MountInfo, PaladiumFriendInfo, PetInfo, PlayerRank, ProfilViewType } from "./profil";
@@ -13,7 +13,7 @@ export type PlayerInfo = {
   global_upgrade: GlobalUpgrade[],
   many_upgrade: ManyUpgrade[],
   posterior_upgrade: PosteriorUpgrade[],
-  terrain_upgrade: TerrainUpgrade[],
+  // terrain_upgrade: TerrainUpgrade[],
   production: number,
   faction: PaladiumFactionInfo,
   firstSeen: number,
