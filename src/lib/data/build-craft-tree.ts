@@ -49,9 +49,27 @@ export function buildCraftTree(
   // The craft produces `craft.count` items per recipe. We need `count` total.
   const recipesNeeded = Math.ceil(count / craft.count);
 
+  // Positional recipe (one entry per slot, "air" for empty slots) so the grids keep the craft's shape
+  const recipe: NodeType[] = SLOTS.map((slot) => {
+    const slotItem = craft[slot];
+    const slotOption = slotItem && slotItem.item_name !== "air"
+      ? allItems.find(i => i.value === slotItem.item_name)
+      : undefined;
+    if (!slotOption) {
+      return { value: "air", label: "", label2: "", img: "", count: 0, checked: false };
+    }
+    return {
+      value: slotOption.value,
+      label: slotOption.label,
+      label2: slotOption.label2,
+      img: slotOption.img,
+      count: recipesNeeded,
+      checked: false,
+    };
+  });
+
   // Build children recursively
   const children: Tree<NodeType>[] = [];
-  const recipe: NodeType[] = [];
 
   for (const [ingredientName, perRecipeCount] of ingredientCounts) {
     const totalNeeded = perRecipeCount * recipesNeeded;
@@ -68,7 +86,6 @@ export function buildCraftTree(
       count: totalNeeded,
       checked: false,
     };
-    recipe.push(ingredientNode);
 
     const childTree = buildCraftTree(ingredientName, totalNeeded, allCrafts, allItems, new Set(visited));
     if (childTree) {
